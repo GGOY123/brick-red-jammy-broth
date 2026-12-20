@@ -25,6 +25,7 @@ loudly here instead of at the scorer.
 import os
 
 MAX_CHARS = 180
+OUTPUT_PATH = "/output/entry.txt"
 
 ENTRY = (
     "Fry a spoon of tomato paste in butter until brick-red, "
@@ -49,8 +50,8 @@ def validate(candidate: str) -> None:
 
 def main() -> None:
     validate(ENTRY)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(ENTRY + "\n")
     print(f"wrote {len(ENTRY.split())} words, {len(ENTRY)} characters")
 
